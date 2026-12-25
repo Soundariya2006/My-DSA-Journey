@@ -1,5 +1,3 @@
-# My-DSA-Journey
-My journey of learning Data Structures and Algorithms using Java, with problem solutions, explanations and learnings.
 # My DSA Journey 🚀
 
 Welcome to my Data Structures and Algorithms learning journey!
