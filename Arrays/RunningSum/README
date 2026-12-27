@@ -1,0 +1,146 @@
+# Running Sum of 1D Array
+
+## 1. Problem Statement
+
+Given an array of integers, calculate the running sum of the array.
+
+The running sum at each index is the sum of all elements from the beginning of the array up to that index.(current sum=beginning of arr(index) to current index)
+
+**Example:**
+
+```text
+Input:  [1, 2, 3, 4, 5]
+Output: [1, 3, 6, 10, 15]
+```
+
+## 2. My Understanding
+
+I understood that running sum means adding the current element to the sum of all previous elements.
+
+For example:
+
+- First element: 1
+- Second element: 1 + 2 = 3
+- Third element: 1 + 2 + 3 = 6
+- Fourth element: 1 + 2 + 3 + 4 = 10
+- Fifth element: 1 + 2 + 3 + 4 + 5 = 15
+
+## 3. My Initial Approach and Struggle
+
+Initially, I understood the cumulative sum logic, but I struggled with storing each calculated sum at the correct index in the result array.
+
+My first approach was to:
+
+- Create a new array to store the running sums.
+- Calculate the cumulative sum using a variable.
+- Store each calculated sum in the corresponding index of the new array.
+
+I initially found it difficult to understand how to store the calculated sum at the correct position.
+
+After exploring the solution, I understood that I could store it using:
+
+```java
+runningSum[i] = sum;
+```
+
+This helped me understand how to update a result array using an index.
+
+## 4. Improved Approach – In-place Array Update
+
+Later, I learned that creating a separate array was not necessary for this problem.
+
+Instead, I could update the original input array itself by adding the previous element to the current element.
+
+The logic is:
+
+```java
+nums[i] = nums[i] + nums[i - 1];
+```
+
+Here:
+
+- `nums[i]` represents the current element.
+- `nums[i - 1]` represents the previous element, which already contains the running sum.
+- Their addition gives the current running sum.
+
+I started the loop from index `1` because the first element is already its own running sum.
+
+## 5. My Java Solution
+
+```java
+import java.util.*;
+
+class Main {
+
+    public static int[] runningSum(int[] nums) {
+        for (int i = 1; i < nums.length; i++) {
+            nums[i] = nums[i] + nums[i - 1];
+        }
+
+        return nums;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int[] res = runningSum(arr);
+
+        for (int i = 0; i < res.length; i++) {
+            System.out.print(res[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+```
+
+## 6. Dry Run
+
+**Input:**
+
+```text
+5
+1 2 3 4 5
+```
+
+| Index | Current Element | Previous Running Sum | Updated Value |
+| ----: | --------------: | -------------------: | ------------: |
+|     0 |               1 |                    - |             1 |
+|     1 |               2 |                    1 |             3 |
+|     2 |               3 |                    3 |             6 |
+|     3 |               4 |                    6 |            10 |
+|     4 |               5 |                   10 |            15 |
+
+**Output:**
+
+```text
+1 3 6 10 15
+```
+
+## 7. Complexity Analysis
+
+- **Time Complexity:** O(n) – We traverse the array once.
+- **Space Complexity:** O(1) auxiliary space – We update the original array without creating another array.
+
+## 8. What I Learned
+
+- How to calculate cumulative sums in an array.
+- How to store calculated values at the correct array index.
+- How to pass an array as an argument to a separate method.
+- How to update the original array instead of creating a new array.
+- How the previous element can help calculate the current running sum.
+
+## 9. My Reflection
+
+At first, I thought I needed a separate array to store the running sum. While solving the problem, I learned how to update the original array itself.
+
+This helped me understand the difference between using extra space and modifying the input array.
+
+**My key takeaway:** Before creating an additional array, think about whether the same result can be achieved by updating the original array.
